@@ -1,0 +1,80 @@
+import { AUTH_RESPONSE_MESSAGES } from '../../src/constants';
+
+const LOGIN_REQ_DATA = {
+  body: {
+    email: 'pratyusha@zyxan.tech',
+    password: '123456',
+  },
+};
+
+const JWT =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyTmFtZSI6IlByYXR5dXNoYSIsImVtYWlsIjoicHJhdHl1c2hhQHp5eGFudGVjaC5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCQwRWk1eWQ0aVFJc0lEc3pWREpmeDR1clNaY0Nsa1g4dDlLS1ZXM29aQ3VJTE1aOE9wWnE1SyIsIm1vYmlsZU51bWJlciI6Ijc3MDI3NTY0NDYiLCJpc0ZpcnN0VGltZUxvZ2luIjpmYWxzZSwic3RhdHVzIjoiYWN0aXZlIiwiY2xpZW50SWQiOiI2NmQ1ZWZhM2E0NjE4NzRkYzMxZjlmOGIiLCJyb2xlSWQiOiI2NmQ1ZWYyYmE0NjE4NzRkYzMxZjlmODEiLCJpYXQiOjE3MjU0MjYyMzQsImV4cCI6MTcyNTUxMjYzNH0.xaTvx1fqDQ3eP5S6sf8T6YbFdu2g255jKC6B_ra6V9M';
+
+const PASSWORD = '123456';
+const HASHED_PASSWORD = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9';
+
+const LOGIN_SUCCESS_RESP = {
+  jwt: JWT,
+};
+
+const LOGIN_FAIL_RESP = {
+  message: AUTH_RESPONSE_MESSAGES.INVALID_PASSWORD,
+};
+
+const AUTH_UPDATE_USER_REQ_DATA = {
+  password: HASHED_PASSWORD,
+  isFirstTimeLogin: true,
+};
+
+const FORGOT_PASSWORD_SUCCESS_RESP = {
+  password: PASSWORD,
+};
+
+const FORGOT_PASSWORD_REQ = {
+  body: { email: 'john@example.com' },
+};
+
+const RESET_PASSWORD_REQ = {
+  body: {
+    userId: 'user123',
+    newPassword: 'newPassword123',
+    confirmPassword: 'newPassword123',
+  },
+};
+const VERIFY_OTP_REQ = {
+  body: {
+    email: 'john@example.com',
+    otp: PASSWORD,
+  },
+};
+const RESET_PASSWORD_SUCCESS = {
+  message: AUTH_RESPONSE_MESSAGES.RESET_PWD_SUCCESS,
+};
+const VERIFY_OTP_SUCCESS = {
+  userId: 'userId123',
+  message: AUTH_RESPONSE_MESSAGES.OTP_VERIFIED,
+};
+const VERIFY_OTP_FAIL = {
+  message: AUTH_RESPONSE_MESSAGES.INVALID_OTP,
+};
+const RESET_PASSWORD_FAIL = {
+  message: AUTH_RESPONSE_MESSAGES.INVALID_PASSWORD,
+};
+
+export {
+  LOGIN_REQ_DATA,
+  JWT,
+  LOGIN_SUCCESS_RESP,
+  LOGIN_FAIL_RESP,
+  AUTH_UPDATE_USER_REQ_DATA,
+  PASSWORD,
+  FORGOT_PASSWORD_SUCCESS_RESP,
+  FORGOT_PASSWORD_REQ,
+  RESET_PASSWORD_REQ,
+  RESET_PASSWORD_SUCCESS,
+  RESET_PASSWORD_FAIL,
+  HASHED_PASSWORD,
+  VERIFY_OTP_REQ,
+  VERIFY_OTP_SUCCESS,
+  VERIFY_OTP_FAIL,
+};
